@@ -1,0 +1,31 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- Optional automotive feature: the same APK remains installable on phones. -->
+    <uses-feature
+        android:name="android.hardware.type.automotive"
+        android:required="false" />
+
+    <application
+        android:theme="@style/AppTheme"
+        android:label="Aether" android:icon="@mipmap/aether_logo" android:roundIcon="@mipmap/aether_logo"
+        android:usesCleartextTraffic="false"
+        android:allowBackup="false"
+        android:supportsRtl="true">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+                <!-- Declare Aether as a browser for Android Automotive OS. -->
+                <category android:name="android.intent.category.APP_BROWSER" />
+            </intent-filter>
+
+        </activity>
+    </application>
+</manifest>
